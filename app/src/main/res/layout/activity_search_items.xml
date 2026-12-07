@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/colorBackground"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp"
+            android:background="@color/colorPrimary">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="SMART LOST &amp; FOUND"
+                android:textColor="#79E0D5"
+                android:textSize="12sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Find Your Items"
+                android:textColor="#FFFFFF"
+                android:textSize="26sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Search for lost or found belongings"
+                android:textColor="#DCE8F8"
+                android:textSize="14sp"/>
+
+        </LinearLayout>
+
+        <!-- Search Form -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:orientation="vertical"
+            android:padding="18dp"
+            android:background="@color/colorSurface"
+            android:elevation="3dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Search Items"
+                android:textColor="@color/colorText"
+                android:textSize="19sp"
+                android:textStyle="bold"/>
+
+            <EditText
+                android:id="@+id/etSearchItem"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:layout_marginTop="15dp"
+                android:hint="Enter item name"
+                android:padding="12dp"
+                android:background="@drawable/bg_input"
+                android:textColor="@color/colorText"
+                android:textColorHint="@color/colorTextSecondary"
+                android:inputType="textCapSentences"/>
+
+            <EditText
+                android:id="@+id/etSearchCategory"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:layout_marginTop="10dp"
+                android:hint="Enter category"
+                android:padding="12dp"
+                android:background="@drawable/bg_input"
+                android:textColor="@color/colorText"
+                android:textColorHint="@color/colorTextSecondary"
+                android:inputType="textCapWords"/>
+
+            <Button
+                android:id="@+id/btnSearch"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:layout_marginTop="20dp"
+                android:text="Search Now"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:backgroundTint="@color/colorPrimary"/>
+
+        </LinearLayout>
+
+        <!-- Search Results Heading -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="25dp"
+            android:text="Search Results"
+            android:textColor="@color/colorText"
+            android:textSize="20sp"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:id="@+id/tvSearchResult"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:padding="18dp"
+            android:background="@color/colorSurface"
+            android:elevation="2dp"
+            android:text="Your matching items will appear here."
+            android:textColor="@color/colorTextSecondary"
+            android:textSize="14sp"/>
+
+    </LinearLayout>
+
+</ScrollView>

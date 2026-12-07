@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/colorBackground"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp"
+            android:background="@color/colorPrimary">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="FOUND SOMETHING?"
+                android:textColor="#79E0D5"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.1"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Report Found Item"
+                android:textColor="#FFFFFF"
+                android:textSize="25sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Help someone find their lost belongings by sharing the details below."
+                android:textColor="#DCE8F8"
+                android:textSize="14sp"/>
+
+        </LinearLayout>
+
+        <!-- Form Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:orientation="vertical"
+            android:padding="18dp"
+            android:background="@color/colorSurface"
+            android:elevation="3dp">
+
+            <!-- Form Heading -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Item Information"
+                android:textColor="@color/colorText"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="16dp"/>
+
+            <!-- Item Name -->
+            <EditText
+                android:id="@+id/etFoundItemName"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:hint="Item Name"
+                android:padding="12dp"
+                android:textSize="15sp"
+                android:textColor="@color/colorText"
+                android:textColorHint="@color/colorTextSecondary"
+                android:background="@drawable/bg_input"
+                android:inputType="textCapWords"/>
+
+            <!-- Category -->
+            <EditText
+                android:id="@+id/etFoundCategory"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:layout_marginTop="10dp"
+                android:hint="Category (e.g. Electronics)"
+                android:padding="12dp"
+                android:textSize="15sp"
+                android:textColor="@color/colorText"
+                android:textColorHint="@color/colorTextSecondary"
+                android:background="@drawable/bg_input"
+                android:inputType="textCapWords"/>
+
+            <!-- Description -->
+            <EditText
+                android:id="@+id/etFoundDescription"
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:layout_marginTop="10dp"
+                android:hint="Describe the found item"
+                android:gravity="top"
+                android:padding="12dp"
+                android:textSize="15sp"
+                android:textColor="@color/colorText"
+                android:textColorHint="@color/colorTextSecondary"
+                android:background="@drawable/bg_input"
+                android:inputType="textMultiLine"/>
+
+            <!-- Found Location -->
+            <EditText
+                android:id="@+id/etFoundLocation"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:layout_marginTop="10dp"
+                android:hint="Found Location"
+                android:padding="12dp"
+                android:textSize="15sp"
+                android:textColor="@color/colorText"
+                android:textColorHint="@color/colorTextSecondary"
+                android:background="@drawable/bg_input"
+                android:inputType="textCapWords"/>
+
+            <!-- Found Date -->
+            <EditText
+                android:id="@+id/etFoundDate"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:layout_marginTop="10dp"
+                android:hint="Found Date (e.g. 06-12-2026)"
+                android:padding="12dp"
+                android:textSize="15sp"
+                android:textColor="@color/colorText"
+                android:textColorHint="@color/colorTextSecondary"
+                android:background="@drawable/bg_input"
+                android:inputType="text"/>
+
+            <!-- Submit Button -->
+            <Button
+                android:id="@+id/btnSubmitFound"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:layout_marginTop="22dp"
+                android:text="Submit Found Item"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:backgroundTint="@color/colorPrimary"
+                android:elevation="4dp"/>
+
+        </LinearLayout>
+
+        <!-- Footer -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:gravity="center"
+            android:text="Together, we can return lost items to their owners."
+            android:textColor="@color/colorTextSecondary"
+            android:textSize="12sp"/>
+
+    </LinearLayout>
+
+</ScrollView>

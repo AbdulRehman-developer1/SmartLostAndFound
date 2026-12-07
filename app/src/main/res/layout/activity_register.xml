@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/colorBackground"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="26dp"
+        android:gravity="center_horizontal">
+
+        <!-- App Logo -->
+        <TextView
+            android:layout_width="75dp"
+            android:layout_height="75dp"
+            android:background="@drawable/bg_logo_circle"
+            android:gravity="center"
+            android:text="LF"
+            android:textColor="#FFFFFF"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:layout_marginTop="20dp"/>
+
+        <!-- Heading -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Create Account"
+            android:textSize="27sp"
+            android:textStyle="bold"
+            android:textColor="@color/colorText"
+            android:layout_marginTop="20dp"/>
+
+        <!-- Subtitle -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Join Lost &amp; Found today"
+            android:textSize="14sp"
+            android:textColor="@color/colorTextSecondary"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="25dp"/>
+
+        <!-- Full Name -->
+        <EditText
+            android:id="@+id/etName"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="Full Name"
+            android:inputType="textPersonName"
+            android:padding="14dp"
+            android:textSize="15sp"
+            android:textColor="@color/colorText"
+            android:textColorHint="@color/colorTextSecondary"
+            android:background="@drawable/bg_input"
+            android:autofillHints="name"/>
+
+        <!-- Email Address -->
+        <EditText
+            android:id="@+id/etRegEmail"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="Email Address"
+            android:inputType="textEmailAddress"
+            android:padding="14dp"
+            android:textSize="15sp"
+            android:textColor="@color/colorText"
+            android:textColorHint="@color/colorTextSecondary"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_input"
+            android:autofillHints="emailAddress"/>
+
+        <!-- Create Password -->
+        <EditText
+            android:id="@+id/etRegPassword"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="Create Password"
+            android:inputType="textPassword"
+            android:padding="14dp"
+            android:textSize="15sp"
+            android:textColor="@color/colorText"
+            android:textColorHint="@color/colorTextSecondary"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_input"
+            android:autofillHints="newPassword"/>
+
+        <!-- Confirm Password -->
+        <EditText
+            android:id="@+id/etConfirmPassword"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="Confirm Password"
+            android:inputType="textPassword"
+            android:padding="14dp"
+            android:textSize="15sp"
+            android:textColor="@color/colorText"
+            android:textColorHint="@color/colorTextSecondary"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_input"
+            android:autofillHints="newPassword"/>
+
+        <!-- Register Button -->
+        <Button
+            android:id="@+id/btnRegister"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:text="Create Account"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:backgroundTint="@color/colorPrimary"
+            android:layout_marginTop="25dp"/>
+
+        <!-- Login Navigation -->
+        <TextView
+            android:id="@+id/tvLogin"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Already have an account? Sign In"
+            android:textColor="@color/colorPrimary"
+            android:textStyle="bold"
+            android:textSize="14sp"
+            android:padding="15dp"
+            android:layout_marginTop="12dp"/>
+
+    </LinearLayout>
+
+</ScrollView>
