@@ -11,7 +11,6 @@
         android:orientation="vertical"
         android:padding="20dp">
 
-        <!-- Header -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -46,7 +45,6 @@
 
         </LinearLayout>
 
-        <!-- Search Form -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -101,7 +99,6 @@
 
         </LinearLayout>
 
-        <!-- Search Results Heading -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -111,17 +108,25 @@
             android:textSize="20sp"
             android:textStyle="bold"/>
 
-        <TextView
-            android:id="@+id/tvSearchResult"
+        <LinearLayout
+            android:id="@+id/llSearchResults"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:padding="18dp"
-            android:background="@color/colorSurface"
-            android:elevation="2dp"
-            android:text="Your matching items will appear here."
-            android:textColor="@color/colorTextSecondary"
-            android:textSize="14sp"/>
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvSearchResult"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="18dp"
+                android:background="@color/colorSurface"
+                android:elevation="2dp"
+                android:text="Your matching items will appear here."
+                android:textColor="@color/colorTextSecondary"
+                android:textSize="14sp"/>
+
+        </LinearLayout>
 
     </LinearLayout>
 

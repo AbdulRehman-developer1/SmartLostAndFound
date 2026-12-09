@@ -11,7 +11,6 @@
         android:orientation="vertical"
         android:padding="20dp">
 
-        <!-- Header -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -47,7 +46,6 @@
 
         </LinearLayout>
 
-        <!-- Form Card -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -57,7 +55,6 @@
             android:background="@color/colorSurface"
             android:elevation="3dp">
 
-            <!-- Form Heading -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -67,7 +64,6 @@
                 android:textStyle="bold"
                 android:layout_marginBottom="16dp"/>
 
-            <!-- Item Name -->
             <EditText
                 android:id="@+id/etFoundItemName"
                 android:layout_width="match_parent"
@@ -80,7 +76,6 @@
                 android:background="@drawable/bg_input"
                 android:inputType="textCapWords"/>
 
-            <!-- Category -->
             <EditText
                 android:id="@+id/etFoundCategory"
                 android:layout_width="match_parent"
@@ -94,7 +89,6 @@
                 android:background="@drawable/bg_input"
                 android:inputType="textCapWords"/>
 
-            <!-- Description -->
             <EditText
                 android:id="@+id/etFoundDescription"
                 android:layout_width="match_parent"
@@ -109,7 +103,6 @@
                 android:background="@drawable/bg_input"
                 android:inputType="textMultiLine"/>
 
-            <!-- Found Location -->
             <EditText
                 android:id="@+id/etFoundLocation"
                 android:layout_width="match_parent"
@@ -123,7 +116,6 @@
                 android:background="@drawable/bg_input"
                 android:inputType="textCapWords"/>
 
-            <!-- Found Date -->
             <EditText
                 android:id="@+id/etFoundDate"
                 android:layout_width="match_parent"
@@ -137,7 +129,66 @@
                 android:background="@drawable/bg_input"
                 android:inputType="text"/>
 
-            <!-- Submit Button -->
+            <!-- Photo Section -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="Item Photos (Maximum 5)"
+                android:textColor="@color/colorText"
+                android:textSize="16sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:text="Add photos from Gallery or Camera. Press × to remove a photo."
+                android:textColor="@color/colorTextSecondary"
+                android:textSize="12sp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnChooseGallery"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:text="Gallery"
+                    android:textColor="#FFFFFF"
+                    android:backgroundTint="@color/colorPrimary"/>
+
+                <Button
+                    android:id="@+id/btnTakePhoto"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:text="Camera"
+                    android:textColor="#FFFFFF"
+                    android:backgroundTint="@color/colorPrimary"/>
+
+            </LinearLayout>
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="120dp"
+                android:layout_marginTop="10dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/llPhotoPreviews"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"/>
+
+            </HorizontalScrollView>
+
             <Button
                 android:id="@+id/btnSubmitFound"
                 android:layout_width="match_parent"
@@ -152,7 +203,6 @@
 
         </LinearLayout>
 
-        <!-- Footer -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

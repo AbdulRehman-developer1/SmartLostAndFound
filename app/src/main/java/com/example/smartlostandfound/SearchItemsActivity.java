@@ -2,21 +2,31 @@
 package com.example.smartlostandfound;
 
 import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
+
+import java.io.File;
 
 public class SearchItemsActivity extends AppCompatActivity {
 
     EditText etSearchItem, etSearchCategory;
     Button btnSearch;
-    TextView tvSearchResult;
+    LinearLayout llSearchResults;
+
+    int matchCount = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -26,7 +36,7 @@ public class SearchItemsActivity extends AppCompatActivity {
         etSearchItem = findViewById(R.id.etSearchItem);
         etSearchCategory = findViewById(R.id.etSearchCategory);
         btnSearch = findViewById(R.id.btnSearch);
-        tvSearchResult = findViewById(R.id.tvSearchResult);
+        llSearchResults = findViewById(R.id.llSearchResults);
 
         btnSearch.setOnClickListener(v -> searchItems());
     }
@@ -44,78 +54,61 @@ public class SearchItemsActivity extends AppCompatActivity {
             return;
         }
 
-        // Get all registered users
+        llSearchResults.removeAllViews();
+        matchCount = 0;
+
         SharedPreferences userPreferences =
                 getSharedPreferences("AllUsers", MODE_PRIVATE);
 
         String usersData =
                 userPreferences.getString("users", "[]");
 
-        // Get all saved reports
         SharedPreferences reportPreferences =
                 getSharedPreferences("ReportsData", MODE_PRIVATE);
-
-        StringBuilder results = new StringBuilder();
-
-        int matchCount = 0;
 
         try {
 
             JSONArray users = new JSONArray(usersData);
 
-            // Loop through all registered accounts
             for (int i = 0; i < users.length(); i++) {
 
                 JSONObject user = users.getJSONObject(i);
 
-                String email = user.getString("email")
+                String email = user.optString("email", "")
                         .trim().toLowerCase();
 
-                // Read this account's lost reports
+                if (email.isEmpty()) {
+                    continue;
+                }
+
                 String lostData = reportPreferences.getString(
                         "lostReports_" + email, "[]");
 
-                matchCount += searchInReports(
-                        lostData, "LOST",
-                        item, category, results);
+                searchInReports(lostData, "LOST", item, category);
 
-                // Read this account's found reports
                 String foundData = reportPreferences.getString(
                         "foundReports_" + email, "[]");
 
-                matchCount += searchInReports(
-                        foundData, "FOUND",
-                        item, category, results);
+                searchInReports(foundData, "FOUND", item, category);
             }
 
-            if (matchCount > 0) {
-
-                tvSearchResult.setText(
-                        "Matching Items: " + matchCount +
-                                "\n\n" + results);
-
-            } else {
-
-                tvSearchResult.setText(
+            if (matchCount == 0) {
+                showMessage(
                         "No matching items found.\n\n" +
                                 "Try another item name or category.");
             }
 
         } catch (Exception e) {
 
-            tvSearchResult.setText(
-                    "Unable to search items. Please try again.");
+            showMessage("Unable to search items. Please try again.");
         }
     }
 
-    private int searchInReports(
+    private void searchInReports(
             String reportData,
             String reportType,
             String item,
-            String category,
-            StringBuilder results) {
-
-        int count = 0;
+            String category) {
 
         try {
 
@@ -140,45 +133,155 @@ public class SearchItemsActivity extends AppCompatActivity {
 
                 if (itemMatch && categoryMatch) {
 
-                    count++;
+                    matchCount++;
 
-                    results.append("Report Type: ")
-                            .append(reportType)
-                            .append("\n");
+                    String imagePath = report.optString(
+                            "imagePath", "");
 
-                    results.append("Item Name: ")
-                            .append(report.optString("itemName"))
-                            .append("\n");
+                    JSONArray photos =
+                            report.optJSONArray("imagePaths");
 
-                    results.append("Category: ")
-                            .append(report.optString("category"))
-                            .append("\n");
+                    if (photos != null && photos.length() > 0) {
+                        imagePath = photos.optString(0, imagePath);
+                    }
 
-                    results.append("Description: ")
-                            .append(report.optString("description"))
-                            .append("\n");
-
-                    results.append("Location: ")
-                            .append(report.optString("location"))
-                            .append("\n");
-
-                    results.append("Date: ")
-                            .append(report.optString("date"))
-                            .append("\n");
-
-                    results.append("Contact Email: ")
-                            .append(report.optString("ownerEmail"))
-                            .append("\n");
-
-                    results.append(
-                            "------------------------------\n\n");
+                    addResultCard(report, reportType, imagePath);
                 }
             }
 
         } catch (Exception e) {
             // Skip invalid report data
         }
+    }
 
-        return count;
+    private void addResultCard(
+            JSONObject report,
+            String reportType,
+            String imagePath) {
+
+        LinearLayout card = new LinearLayout(this);
+
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setPadding(dp(15), dp(15), dp(15), dp(15));
+
+        card.setBackgroundColor(
+                ContextCompat.getColor(this, R.color.colorSurface));
+
+        card.setElevation(dp(3));
+
+        LinearLayout.LayoutParams cardParams =
+                new LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        LinearLayout.LayoutParams.WRAP_CONTENT);
+
+        cardParams.bottomMargin = dp(16);
+
+        llSearchResults.addView(card, cardParams);
+
+        // Item photo
+        if (imagePath != null && !imagePath.trim().isEmpty()) {
+
+            File imageFile = new File(imagePath);
+
+            if (imageFile.exists()) {
+
+                ImageView imageView = new ImageView(this);
+
+                LinearLayout.LayoutParams imageParams =
+                        new LinearLayout.LayoutParams(
+                                LinearLayout.LayoutParams.MATCH_PARENT,
+                                dp(190));
+
+                imageParams.bottomMargin = dp(12);
+
+                imageView.setLayoutParams(imageParams);
+                imageView.setScaleType(ImageView.ScaleType.CENTER_CROP);
+
+                BitmapFactory.Options options =
+                        new BitmapFactory.Options();
+
+                options.inSampleSize = 2;
+
+                Bitmap bitmap = BitmapFactory.decodeFile(
+                        imagePath, options);
+
+                if (bitmap != null) {
+                    imageView.setImageBitmap(bitmap);
+                    card.addView(imageView);
+                }
+            }
+        }
+
+        addText(card, reportType + " ITEM", true);
+
+        addText(card,
+                "Item Name: " + report.optString("itemName", ""),
+                true);
+
+        addText(card,
+                "Category: " + report.optString("category", ""),
+                false);
+
+        addText(card,
+                "Description: " +
+                        report.optString("description", ""),
+                false);
+
+        addText(card,
+                "Location: " + report.optString("location", ""),
+                false);
+
+        addText(card,
+                "Date: " + report.optString("date", ""),
+                false);
+
+        addText(card,
+                "Contact Email: " +
+                        report.optString("ownerEmail", ""),
+                false);
+    }
+
+    private void addText(
+            LinearLayout parent,
+            String value,
+            boolean bold) {
+
+        TextView textView = new TextView(this);
+
+        textView.setText(value);
+        textView.setTextSize(14);
+        textView.setTextColor(
+                ContextCompat.getColor(this, R.color.colorText));
+
+        textView.setPadding(0, dp(5), 0, dp(5));
+
+        if (bold) {
+            textView.setTypeface(null, android.graphics.Typeface.BOLD);
+        }
+
+        parent.addView(textView);
+    }
+
+    private void showMessage(String message) {
+
+        TextView textView = new TextView(this);
+
+        textView.setText(message);
+        textView.setTextSize(14);
+        textView.setTextColor(
+                ContextCompat.getColor(
+                        this, R.color.colorTextSecondary));
+
+        textView.setPadding(dp(18), dp(18), dp(18), dp(18));
+
+        textView.setBackgroundColor(
+                ContextCompat.getColor(this, R.color.colorSurface));
+
+        llSearchResults.addView(textView);
+    }
+
+    private int dp(int value) {
+        return (int) (value *
+                getResources().getDisplayMetrics().density);
     }
 }

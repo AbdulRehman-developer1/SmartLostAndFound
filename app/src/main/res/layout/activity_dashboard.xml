@@ -129,6 +129,23 @@
                 android:textStyle="bold"
                 android:elevation="3dp"/>
 
+            <!-- Browse All Items -->
+
+            <TextView
+                android:id="@+id/tvBrowseItems"
+                android:layout_width="0dp"
+                android:layout_height="145dp"
+                android:layout_columnWeight="1"
+                android:background="@drawable/bg_dashboard_card"
+                android:backgroundTint="@color/colorSurface"
+                android:gravity="center"
+                android:padding="12dp"
+                android:text="📂&#10;&#10;Browse All Items"
+                android:textColor="@color/colorText"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:elevation="3dp"/>
+
             <!-- My Reports -->
 
             <TextView

@@ -100,6 +100,64 @@
             android:background="@drawable/bg_input"
             android:inputType="text"/>
 
+        <!-- Photo Section Heading -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Item Photographs (Maximum 5)"
+            android:textColor="@color/colorText"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="10dp"/>
+
+        <!-- Multiple Photo Previews -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:scrollbars="horizontal"
+            android:fillViewport="false">
+
+            <LinearLayout
+                android:id="@+id/llPhotoPreviews"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:padding="4dp"/>
+
+        </HorizontalScrollView>
+
+        <!-- Gallery and Camera Buttons -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="14dp"
+            android:weightSum="2">
+
+            <Button
+                android:id="@+id/btnChooseGallery"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                android:text="Gallery"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="@color/colorPrimary"/>
+
+            <Button
+                android:id="@+id/btnTakePhoto"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_weight="1"
+                android:layout_marginStart="6dp"
+                android:text="Camera"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="@color/colorPrimary"/>
+
+        </LinearLayout>
+
         <!-- Submit Button -->
         <Button
             android:id="@+id/btnSubmitLost"
@@ -110,7 +168,8 @@
             android:textSize="16sp"
             android:textStyle="bold"
             android:backgroundTint="@color/colorPrimary"
-            android:layout_marginTop="25dp"/>
+            android:layout_marginTop="25dp"
+            android:layout_marginBottom="15dp"/>
 
     </LinearLayout>
 
