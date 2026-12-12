@@ -9,22 +9,22 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:padding="16dp">
 
         <!-- Welcome Header -->
-
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="190dp"
+            android:layout_height="185dp"
             android:orientation="vertical"
             android:gravity="center_vertical"
-            android:padding="24dp"
-            android:background="@drawable/bg_dashboard_header">
+            android:padding="23dp"
+            android:background="@drawable/bg_dashboard_header"
+            android:elevation="5dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="SMART LOST &amp; FOUND"
+                android:text="✦  SMART LOST &amp; FOUND"
                 android:textColor="#C8DCFF"
                 android:textSize="12sp"
                 android:textStyle="bold"
@@ -33,7 +33,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="15dp"
                 android:text="Welcome Back!"
                 android:textColor="#FFFFFF"
                 android:textSize="28sp"
@@ -43,18 +43,30 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="Let's help you find what's missing."
+                android:text="Find what matters. Reconnect people with their belongings."
                 android:textColor="#E1EAFF"
-                android:textSize="14sp"/>
+                android:textSize="13sp"
+                android:lineSpacingExtra="3dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="13dp"
+                android:text="Explore Services  ›"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:background="#356CCB"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="7dp"/>
 
         </LinearLayout>
 
         <!-- Section Heading -->
-
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
+            android:layout_marginTop="25dp"
             android:text="Explore Services"
             android:textColor="@color/colorText"
             android:textSize="22sp"
@@ -64,137 +76,357 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="5dp"
-            android:text="Choose what you want to do"
+            android:text="Choose a service to get started"
             android:textColor="@color/colorTextSecondary"
-            android:textSize="14sp"/>
+            android:textSize="13sp"/>
 
-        <!-- Dashboard Grid -->
-
+        <!-- Services Grid -->
         <GridLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:columnCount="2"
             android:alignmentMode="alignMargins"
-            android:useDefaultMargins="true"
-            android:layout_marginTop="18dp">
+            android:useDefaultMargins="false"
+            android:layout_marginTop="13dp">
 
-            <!-- Lost Item -->
-
-            <TextView
+            <!-- Report Lost -->
+            <LinearLayout
                 android:id="@+id/tvLostItem"
                 android:layout_width="0dp"
-                android:layout_height="145dp"
+                android:layout_height="150dp"
                 android:layout_columnWeight="1"
-                android:background="@drawable/bg_dashboard_card"
-                android:backgroundTint="@color/colorSurface"
+                android:layout_margin="8dp"
+                android:orientation="vertical"
                 android:gravity="center"
-                android:padding="12dp"
-                android:text="📢&#10;&#10;Report Lost Item"
-                android:textColor="@color/colorText"
-                android:textSize="17sp"
-                android:textStyle="bold"
-                android:elevation="3dp"/>
+                android:padding="10dp"
+                android:background="@drawable/bg_dashboard_card"
+                android:backgroundTint="@color/dashboard_lost_card"
+                android:clickable="true"
+                android:focusable="true"
+                android:elevation="4dp">
 
-            <!-- Found Item -->
+                <TextView
+                    android:layout_width="45dp"
+                    android:layout_height="45dp"
+                    android:gravity="center"
+                    android:text="📢"
+                    android:textSize="25sp"
+                    android:background="@drawable/bg_dashboard_icon"
+                    android:backgroundTint="@color/dashboard_lost_icon"/>
 
-            <TextView
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Report Lost"
+                    android:textColor="@color/colorText"
+                    android:textSize="14sp"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:text="Report missing items"
+                    android:textColor="@color/colorTextSecondary"
+                    android:textSize="10sp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="EXPLORE  ›"
+                    android:textColor="@color/dashboard_lost_action"
+                    android:textSize="9sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.05"/>
+
+            </LinearLayout>
+
+            <!-- Report Found -->
+            <LinearLayout
                 android:id="@+id/tvFoundItem"
                 android:layout_width="0dp"
-                android:layout_height="145dp"
+                android:layout_height="150dp"
                 android:layout_columnWeight="1"
-                android:background="@drawable/bg_dashboard_card"
-                android:backgroundTint="@color/colorSurface"
+                android:layout_margin="8dp"
+                android:orientation="vertical"
                 android:gravity="center"
-                android:padding="12dp"
-                android:text="📦&#10;&#10;Report Found Item"
-                android:textColor="@color/colorText"
-                android:textSize="17sp"
-                android:textStyle="bold"
-                android:elevation="3dp"/>
+                android:padding="10dp"
+                android:background="@drawable/bg_dashboard_card"
+                android:backgroundTint="@color/dashboard_found_card"
+                android:clickable="true"
+                android:focusable="true"
+                android:elevation="4dp">
+
+                <TextView
+                    android:layout_width="45dp"
+                    android:layout_height="45dp"
+                    android:gravity="center"
+                    android:text="📦"
+                    android:textSize="25sp"
+                    android:background="@drawable/bg_dashboard_icon"
+                    android:backgroundTint="@color/dashboard_found_icon"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Report Found"
+                    android:textColor="@color/colorText"
+                    android:textSize="14sp"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:text="Help return belongings"
+                    android:textColor="@color/colorTextSecondary"
+                    android:textSize="10sp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="EXPLORE  ›"
+                    android:textColor="@color/dashboard_found_action"
+                    android:textSize="9sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.05"/>
+
+            </LinearLayout>
 
             <!-- Search Items -->
-
-            <TextView
+            <LinearLayout
                 android:id="@+id/tvSearchItems"
                 android:layout_width="0dp"
-                android:layout_height="145dp"
+                android:layout_height="150dp"
                 android:layout_columnWeight="1"
-                android:background="@drawable/bg_dashboard_card"
-                android:backgroundTint="@color/colorSurface"
+                android:layout_margin="8dp"
+                android:orientation="vertical"
                 android:gravity="center"
-                android:padding="12dp"
-                android:text="🔍&#10;&#10;Search Items"
-                android:textColor="@color/colorText"
-                android:textSize="17sp"
-                android:textStyle="bold"
-                android:elevation="3dp"/>
+                android:padding="10dp"
+                android:background="@drawable/bg_dashboard_card"
+                android:backgroundTint="@color/dashboard_search_card"
+                android:clickable="true"
+                android:focusable="true"
+                android:elevation="4dp">
 
-            <!-- Browse All Items -->
+                <TextView
+                    android:layout_width="45dp"
+                    android:layout_height="45dp"
+                    android:gravity="center"
+                    android:text="🔍"
+                    android:textSize="25sp"
+                    android:background="@drawable/bg_dashboard_icon"
+                    android:backgroundTint="@color/dashboard_search_icon"/>
 
-            <TextView
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Search Items"
+                    android:textColor="@color/colorText"
+                    android:textSize="14sp"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:text="Find reported items"
+                    android:textColor="@color/colorTextSecondary"
+                    android:textSize="10sp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="EXPLORE  ›"
+                    android:textColor="@color/dashboard_search_action"
+                    android:textSize="9sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.05"/>
+
+            </LinearLayout>
+
+            <!-- Browse Items -->
+            <LinearLayout
                 android:id="@+id/tvBrowseItems"
                 android:layout_width="0dp"
-                android:layout_height="145dp"
+                android:layout_height="150dp"
                 android:layout_columnWeight="1"
-                android:background="@drawable/bg_dashboard_card"
-                android:backgroundTint="@color/colorSurface"
+                android:layout_margin="8dp"
+                android:orientation="vertical"
                 android:gravity="center"
-                android:padding="12dp"
-                android:text="📂&#10;&#10;Browse All Items"
-                android:textColor="@color/colorText"
-                android:textSize="17sp"
-                android:textStyle="bold"
-                android:elevation="3dp"/>
+                android:padding="10dp"
+                android:background="@drawable/bg_dashboard_card"
+                android:backgroundTint="@color/dashboard_browse_card"
+                android:clickable="true"
+                android:focusable="true"
+                android:elevation="4dp">
+
+                <TextView
+                    android:layout_width="45dp"
+                    android:layout_height="45dp"
+                    android:gravity="center"
+                    android:text="📂"
+                    android:textSize="25sp"
+                    android:background="@drawable/bg_dashboard_icon"
+                    android:backgroundTint="@color/dashboard_browse_icon"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Browse Items"
+                    android:textColor="@color/colorText"
+                    android:textSize="14sp"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:text="Explore all reports"
+                    android:textColor="@color/colorTextSecondary"
+                    android:textSize="10sp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="EXPLORE  ›"
+                    android:textColor="@color/dashboard_browse_action"
+                    android:textSize="9sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.05"/>
+
+            </LinearLayout>
 
             <!-- My Reports -->
-
-            <TextView
+            <LinearLayout
                 android:id="@+id/tvMyReports"
                 android:layout_width="0dp"
-                android:layout_height="145dp"
+                android:layout_height="150dp"
                 android:layout_columnWeight="1"
-                android:background="@drawable/bg_dashboard_card"
-                android:backgroundTint="@color/colorSurface"
+                android:layout_margin="8dp"
+                android:orientation="vertical"
                 android:gravity="center"
-                android:padding="12dp"
-                android:text="📋&#10;&#10;My Reports"
-                android:textColor="@color/colorText"
-                android:textSize="17sp"
-                android:textStyle="bold"
-                android:elevation="3dp"/>
+                android:padding="10dp"
+                android:background="@drawable/bg_dashboard_card"
+                android:backgroundTint="@color/dashboard_reports_card"
+                android:clickable="true"
+                android:focusable="true"
+                android:elevation="4dp">
 
-            <!-- Profile -->
+                <TextView
+                    android:layout_width="45dp"
+                    android:layout_height="45dp"
+                    android:gravity="center"
+                    android:text="📋"
+                    android:textSize="25sp"
+                    android:background="@drawable/bg_dashboard_icon"
+                    android:backgroundTint="@color/dashboard_reports_icon"/>
 
-            <TextView
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="My Reports"
+                    android:textColor="@color/colorText"
+                    android:textSize="14sp"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:text="Manage your reports"
+                    android:textColor="@color/colorTextSecondary"
+                    android:textSize="10sp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="EXPLORE  ›"
+                    android:textColor="@color/dashboard_reports_action"
+                    android:textSize="9sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.05"/>
+
+            </LinearLayout>
+
+            <!-- My Profile -->
+            <LinearLayout
                 android:id="@+id/tvProfile"
                 android:layout_width="0dp"
-                android:layout_height="145dp"
+                android:layout_height="150dp"
                 android:layout_columnWeight="1"
-                android:background="@drawable/bg_dashboard_card"
-                android:backgroundTint="@color/colorSurface"
+                android:layout_margin="8dp"
+                android:orientation="vertical"
                 android:gravity="center"
-                android:padding="12dp"
-                android:text="👤&#10;&#10;My Profile"
-                android:textColor="@color/colorText"
-                android:textSize="17sp"
-                android:textStyle="bold"
-                android:elevation="3dp"/>
+                android:padding="10dp"
+                android:background="@drawable/bg_dashboard_card"
+                android:backgroundTint="@color/dashboard_profile_card"
+                android:clickable="true"
+                android:focusable="true"
+                android:elevation="4dp">
+
+                <TextView
+                    android:layout_width="45dp"
+                    android:layout_height="45dp"
+                    android:gravity="center"
+                    android:text="👤"
+                    android:textSize="25sp"
+                    android:background="@drawable/bg_dashboard_icon"
+                    android:backgroundTint="@color/dashboard_profile_icon"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="My Profile"
+                    android:textColor="@color/colorText"
+                    android:textSize="14sp"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:text="View your account"
+                    android:textColor="@color/colorTextSecondary"
+                    android:textSize="10sp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="EXPLORE  ›"
+                    android:textColor="@color/dashboard_profile_action"
+                    android:textSize="9sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.05"/>
+
+            </LinearLayout>
 
         </GridLayout>
 
         <!-- Footer -->
-
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="15dp"
             android:gravity="center"
             android:padding="12dp"
-            android:text="SMART LOST &amp; FOUND SYSTEM"
+            android:text="SMART LOST &amp; FOUND SYSTEM  •  2026"
             android:textColor="@color/colorTextSecondary"
-            android:textSize="11sp"
+            android:textSize="10sp"
             android:textStyle="bold"
-            android:letterSpacing="0.1"/>
+            android:letterSpacing="0.08"/>
 
     </LinearLayout>
 

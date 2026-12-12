@@ -3,34 +3,38 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/colorBackground"
-    android:fillViewport="true">
+    android:fillViewport="true"
+    android:clipToPadding="false">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:padding="16dp">
 
         <!-- Header -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="155dp"
             android:orientation="vertical"
-            android:padding="24dp"
-            android:background="@color/colorPrimary">
+            android:gravity="center_vertical"
+            android:padding="22dp"
+            android:background="@drawable/bg_dashboard_header"
+            android:elevation="4dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="PERSONAL DASHBOARD"
-                android:textColor="#79E0D5"
-                android:textSize="12sp"
-                android:textStyle="bold"/>
+                android:text="✦  PERSONAL DASHBOARD"
+                android:textColor="#C8DCFF"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.10"/>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="12dp"
                 android:text="My Reports"
                 android:textColor="#FFFFFF"
                 android:textSize="27sp"
@@ -39,10 +43,38 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="Manage your lost and found item reports."
-                android:textColor="#DCE8F8"
-                android:textSize="14sp"/>
+                android:layout_marginTop="6dp"
+                android:text="Keep track of your submitted lost and found reports."
+                android:textColor="#E1EAFF"
+                android:textSize="12sp"/>
+
+        </LinearLayout>
+
+        <!-- Lost Reports Heading -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="25dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Lost Item Reports"
+                android:textColor="@color/colorText"
+                android:textSize="19sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="LOST"
+                android:textColor="@color/dashboard_lost_action"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.08"/>
 
         </LinearLayout>
 
@@ -50,26 +82,18 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
             android:orientation="vertical"
-            android:padding="20dp"
-            android:layout_marginTop="22dp"
-            android:background="@color/colorSurface"
+            android:padding="16dp"
+            android:background="@drawable/bg_dashboard_card"
+            android:backgroundTint="@color/colorSurface"
             android:elevation="3dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Lost Item Reports"
-                android:textColor="@color/colorText"
-                android:textSize="19sp"
-                android:textStyle="bold"/>
 
             <TextView
                 android:id="@+id/tvLostReports"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:padding="16dp"
+                android:padding="15dp"
                 android:background="@drawable/bg_input"
                 android:text="No lost item reports yet."
                 android:textColor="@color/colorTextSecondary"
@@ -77,30 +101,50 @@
 
         </LinearLayout>
 
-        <!-- Found Reports Card -->
+        <!-- Found Reports Heading -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="20dp"
-            android:layout_marginTop="18dp"
-            android:background="@color/colorSurface"
-            android:elevation="3dp">
+            android:layout_marginTop="25dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
             <TextView
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_weight="1"
                 android:text="Found Item Reports"
                 android:textColor="@color/colorText"
                 android:textSize="19sp"
                 android:textStyle="bold"/>
 
             <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="FOUND"
+                android:textColor="@color/dashboard_found_action"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.08"/>
+
+        </LinearLayout>
+
+        <!-- Found Reports Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:background="@drawable/bg_dashboard_card"
+            android:backgroundTint="@color/colorSurface"
+            android:elevation="3dp">
+
+            <TextView
                 android:id="@+id/tvFoundReports"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:padding="16dp"
+                android:padding="15dp"
                 android:background="@drawable/bg_input"
                 android:text="No found item reports yet."
                 android:textColor="@color/colorTextSecondary"
@@ -112,11 +156,12 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="22dp"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="12dp"
             android:gravity="center"
             android:text="Smart Lost &amp; Found Management System"
             android:textColor="@color/colorTextSecondary"
-            android:textSize="12sp"/>
+            android:textSize="11sp"/>
 
     </LinearLayout>
 

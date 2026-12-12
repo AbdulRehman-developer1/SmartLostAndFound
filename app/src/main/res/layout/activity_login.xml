@@ -13,16 +13,14 @@
         android:padding="28dp">
 
         <!-- App Logo -->
-        <TextView
+        <ImageView
+            android:id="@+id/logoImage"
             android:layout_width="85dp"
             android:layout_height="85dp"
-            android:background="@drawable/bg_logo_circle"
-            android:gravity="center"
-            android:text="LF"
-            android:textColor="#FFFFFF"
-            android:textSize="30sp"
-            android:textStyle="bold"
-            android:layout_marginTop="35dp"/>
+            android:layout_marginTop="35dp"
+            android:src="@drawable/ic_smart_lost_found"
+            android:contentDescription="Smart Lost and Found Logo"
+            android:scaleType="fitCenter"/>
 
         <!-- App Name -->
         <TextView

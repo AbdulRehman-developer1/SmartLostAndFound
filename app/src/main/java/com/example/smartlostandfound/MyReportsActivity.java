@@ -1,4 +1,3 @@
-
 package com.example.smartlostandfound;
 
 import android.content.SharedPreferences;
@@ -8,10 +7,11 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 
 import org.json.JSONArray;
+import org.json.JSONObject;
 
 public class MyReportsActivity extends AppCompatActivity {
 
-    TextView tvLostReports, tvFoundReports;
+    private TextView tvLostReports, tvFoundReports;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -48,56 +48,194 @@ public class MyReportsActivity extends AppCompatActivity {
                 "foundReports_" + email, "[]");
 
         try {
-
             JSONArray lostArray = new JSONArray(lostData);
             JSONArray foundArray = new JSONArray(foundData);
 
-            StringBuilder lostBuilder = new StringBuilder();
-            StringBuilder foundBuilder = new StringBuilder();
+            tvLostReports.setText(
+                    formatReports(lostArray, "Lost"));
 
-            lostBuilder.append("Total Lost Reports: ")
-                    .append(lostArray.length()).append("\n\n");
-
-            for (int i = 0; i < lostArray.length(); i++) {
-
-                lostBuilder.append("Report ")
-                        .append(i + 1).append("\n")
-                        .append(lostArray.getString(i))
-                        .append("\n\n----------------------\n\n");
-            }
-
-            if (lostArray.length() == 0) {
-                lostBuilder.append("No lost item reports yet.");
-            }
-
-            foundBuilder.append("Total Found Reports: ")
-                    .append(foundArray.length()).append("\n\n");
-
-            for (int i = 0; i < foundArray.length(); i++) {
-
-                foundBuilder.append("Report ")
-                        .append(i + 1).append("\n")
-                        .append(foundArray.getString(i))
-                        .append("\n\n----------------------\n\n");
-            }
-
-            if (foundArray.length() == 0) {
-                foundBuilder.append("No found item reports yet.");
-            }
-
-            tvLostReports.setText(lostBuilder.toString());
-            tvFoundReports.setText(foundBuilder.toString());
+            tvFoundReports.setText(
+                    formatReports(foundArray, "Found"));
 
         } catch (Exception e) {
 
-            tvLostReports.setText("Unable to load lost reports.");
-            tvFoundReports.setText("Unable to load found reports.");
+            tvLostReports.setText(
+                    "Unable to load lost reports.");
+
+            tvFoundReports.setText(
+                    "Unable to load found reports.");
+
+            e.printStackTrace();
+        }
+    }
+
+    private String formatReports(JSONArray array, String type) {
+
+        StringBuilder builder = new StringBuilder();
+
+        builder.append("Total ")
+                .append(type)
+                .append(" Reports: ")
+                .append(array.length())
+                .append("\n\n");
+
+        if (array.length() == 0) {
+            builder.append("No ")
+                    .append(type.toLowerCase())
+                    .append(" item reports yet.");
+
+            return builder.toString();
+        }
+
+        for (int i = 0; i < array.length(); i++) {
+
+            try {
+                Object item = array.get(i);
+
+                JSONObject report;
+
+                if (item instanceof JSONObject) {
+                    report = (JSONObject) item;
+
+                } else {
+                    report = new JSONObject(item.toString());
+                }
+
+                builder.append(formatReport(report, i + 1));
+
+            } catch (Exception e) {
+
+                builder.append("Report ")
+                        .append(i + 1)
+                        .append(": Unable to read this report.\n\n");
+            }
+        }
+
+        return builder.toString();
+    }
+
+    private String formatReport(JSONObject report, int number) {
+
+        StringBuilder builder = new StringBuilder();
+
+        builder.append("REPORT ")
+                .append(number)
+                .append("\n")
+                .append("------------------------------\n");
+
+        appendField(builder, "Item Name",
+                getDisplayValue(report, "itemName"));
+
+        appendField(builder, "Category",
+                getDisplayValue(report, "category"));
+
+        appendField(builder, "Description",
+                getDisplayValue(report, "description"));
+
+        appendField(builder, "Location",
+                getDisplayValue(report, "location"));
+
+        appendField(builder, "Date",
+                getDisplayValue(report, "date"));
+
+        JSONArray imagePaths = report.optJSONArray("imagePaths");
+
+        if (imagePaths != null && imagePaths.length() > 0) {
+
+            appendField(builder, "Photos",
+                    imagePaths.length() + " photo(s) attached");
+
+        } else if (!report.optString("imagePath", "").isEmpty()) {
+
+            appendField(builder, "Photos", "1 photo attached");
+        }
+
+        builder.append("\n");
+
+        return builder.toString();
+    }
+
+    private String getDisplayValue(JSONObject report, String key) {
+
+        String value = report.optString(key, "");
+
+        if (value == null || value.trim().isEmpty()) {
+            return "";
+        }
+
+        value = value.trim();
+
+        // Handle nested JSON stored inside a field.
+        if (value.startsWith("{") && value.endsWith("}")) {
+
+            try {
+                JSONObject nestedObject = new JSONObject(value);
+
+                String extractedValue =
+                        nestedObject.optString(key, "");
+
+                if (!extractedValue.isEmpty()) {
+                    return extractedValue;
+                }
+
+                // Try common report fields if the JSON is nested.
+                String[] possibleKeys = {
+                        "itemName",
+                        "category",
+                        "description",
+                        "location",
+                        "date"
+                };
+
+                StringBuilder result = new StringBuilder();
+
+                for (String nestedKey : possibleKeys) {
+
+                    String nestedValue =
+                            nestedObject.optString(nestedKey, "");
+
+                    if (!nestedValue.isEmpty()) {
+
+                        if (result.length() > 0) {
+                            result.append(", ");
+                        }
+
+                        result.append(nestedValue);
+                    }
+                }
+
+                if (result.length() > 0) {
+                    return result.toString();
+                }
+
+            } catch (Exception ignored) {
+                // Keep original value if it is not valid JSON.
+            }
+        }
+
+        return value;
+    }
+
+    private void appendField(
+            StringBuilder builder,
+            String label,
+            String value) {
+
+        if (value != null && !value.trim().isEmpty()) {
+
+            builder.append(label)
+                    .append(": ")
+                    .append(value.trim())
+                    .append("\n\n");
         }
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        loadReports();
+
+        if (tvLostReports != null && tvFoundReports != null) {
+            loadReports();
+        }
     }
 }

@@ -4,79 +4,100 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="8dp"
+    android:layout_marginHorizontal="8dp"
+    android:layout_marginVertical="7dp"
     android:longClickable="true"
-    app:cardCornerRadius="16dp"
-    app:cardElevation="3dp"
+    app:cardCornerRadius="20dp"
+    app:cardElevation="4dp"
+    app:cardUseCompatPadding="true"
     app:cardBackgroundColor="@color/colorSurface">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="15dp">
 
+        <!-- Item Photo -->
         <ImageView
             android:id="@+id/ivItemPhoto"
             android:layout_width="match_parent"
-            android:layout_height="190dp"
+            android:layout_height="175dp"
             android:scaleType="centerCrop"
             android:contentDescription="Item photo"
+            android:background="@drawable/bg_input"
             android:visibility="gone"/>
 
+        <!-- Item Name -->
         <TextView
             android:id="@+id/tvItemName"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="10dp"
             android:text="Item Name"
             android:textColor="@color/colorText"
-            android:textSize="18sp"
-            android:textStyle="bold"/>
+            android:textSize="19sp"
+            android:textStyle="bold"
+            android:maxLines="2"
+            android:ellipsize="end"/>
 
+        <!-- Category -->
         <TextView
             android:id="@+id/tvItemCategory"
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="7dp"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="5dp"
             android:text="Category"
-            android:textColor="@color/colorTextSecondary"
-            android:textSize="14sp"/>
+            android:textColor="@color/colorPrimary"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:background="@drawable/bg_input"/>
 
+        <!-- Description -->
         <TextView
             android:id="@+id/tvItemDescription"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="12dp"
             android:text="Description"
             android:textColor="@color/colorText"
-            android:textSize="14sp"/>
+            android:textSize="14sp"
+            android:lineSpacingExtra="3dp"
+            android:maxLines="3"
+            android:ellipsize="end"/>
 
+        <!-- Location -->
         <TextView
             android:id="@+id/tvItemLocation"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="12dp"
             android:text="Location"
             android:textColor="@color/colorTextSecondary"
             android:textSize="13sp"/>
 
+        <!-- Date -->
         <TextView
             android:id="@+id/tvItemDate"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="6dp"
             android:text="Date"
             android:textColor="@color/colorTextSecondary"
             android:textSize="13sp"/>
 
+        <!-- Divider -->
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:layout_marginTop="12dp"
-            android:layout_marginBottom="10dp"
-            android:background="@color/colorTextSecondary"/>
+            android:layout_marginTop="15dp"
+            android:layout_marginBottom="13dp"
+            android:background="@color/colorTextSecondary"
+            android:alpha="0.25"/>
 
+        <!-- Contact Information Heading -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -85,31 +106,43 @@
             android:textStyle="bold"
             android:textSize="15sp"/>
 
+        <!-- Owner Email -->
         <TextView
             android:id="@+id/tvOwnerEmail"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="7dp"
             android:text="Owner Email"
             android:textColor="@color/colorPrimary"
-            android:textSize="14sp"/>
+            android:textSize="13sp"
+            android:maxLines="2"
+            android:ellipsize="end"/>
 
+        <!-- Contact Owner -->
         <Button
             android:id="@+id/btnContactOwner"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:text="Contact Owner"
-            android:textAllCaps="false"/>
+            android:layout_height="49dp"
+            android:layout_marginTop="14dp"
+            android:text="Contact Owner  ›"
+            android:textAllCaps="false"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="@color/colorPrimary"/>
 
+        <!-- More Options -->
         <Button
             android:id="@+id/btnMore"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="43dp"
             android:layout_gravity="end"
-            android:layout_marginTop="4dp"
-            android:text="More Options"
+            android:layout_marginTop="5dp"
+            android:text="More Options  ⋮"
             android:textAllCaps="false"
+            android:textSize="12sp"
+            android:textColor="@color/colorPrimary"
+            android:backgroundTint="@color/colorSurface"
             android:longClickable="false"/>
 
     </LinearLayout>

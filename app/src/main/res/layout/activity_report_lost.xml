@@ -3,158 +3,273 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/colorBackground"
-    android:fillViewport="true">
+    android:fillViewport="true"
+    android:clipToPadding="false">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="22dp">
+        android:padding="16dp">
 
-        <!-- Screen Heading -->
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="155dp"
+            android:orientation="vertical"
+            android:gravity="center_vertical"
+            android:padding="22dp"
+            android:background="@drawable/bg_dashboard_header"
+            android:elevation="4dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="✦  SMART LOST &amp; FOUND"
+                android:textColor="#C8DCFF"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.10"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Report Lost Item"
+                android:textColor="#FFFFFF"
+                android:textSize="25sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Help others identify and return your missing belongings."
+                android:textColor="#E1EAFF"
+                android:textSize="12sp"
+                android:lineSpacingExtra="2dp"/>
+
+        </LinearLayout>
+
+        <!-- Form Introduction -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Report Lost Item"
+            android:layout_marginTop="23dp"
+            android:text="Item Information"
             android:textColor="@color/colorText"
-            android:textSize="27sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="8dp"/>
+            android:textSize="20sp"
+            android:textStyle="bold"/>
 
-        <!-- Subtitle -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Provide details about the item you lost."
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="17dp"
+            android:text="Fill in the details below to create your report."
             android:textColor="@color/colorTextSecondary"
-            android:textSize="14sp"
-            android:layout_marginBottom="24dp"/>
+            android:textSize="12sp"/>
 
         <!-- Item Name -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Item Name"
+            android:textColor="@color/colorText"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="7dp"/>
+
         <EditText
             android:id="@+id/etItemName"
             android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:hint="Item Name"
-            android:padding="12dp"
-            android:textSize="15sp"
+            android:layout_height="54dp"
+            android:hint="e.g. Samsung Mobile"
+            android:padding="14dp"
+            android:textSize="14sp"
             android:textColor="@color/colorText"
             android:textColorHint="@color/colorTextSecondary"
             android:background="@drawable/bg_input"
-            android:inputType="textCapSentences"/>
+            android:inputType="textCapSentences"
+            android:singleLine="true"/>
 
         <!-- Category -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="7dp"
+            android:text="Category"
+            android:textColor="@color/colorText"
+            android:textSize="13sp"
+            android:textStyle="bold"/>
+
         <EditText
             android:id="@+id/etCategory"
             android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:hint="Category (e.g. Electronics)"
-            android:padding="12dp"
-            android:layout_marginTop="14dp"
-            android:textSize="15sp"
+            android:layout_height="54dp"
+            android:hint="e.g. Electronics, Documents"
+            android:padding="14dp"
+            android:textSize="14sp"
             android:textColor="@color/colorText"
             android:textColorHint="@color/colorTextSecondary"
             android:background="@drawable/bg_input"
-            android:inputType="textCapSentences"/>
+            android:inputType="textCapSentences"
+            android:singleLine="true"/>
 
         <!-- Description -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="7dp"
+            android:text="Item Description"
+            android:textColor="@color/colorText"
+            android:textSize="13sp"
+            android:textStyle="bold"/>
+
         <EditText
             android:id="@+id/etDescription"
             android:layout_width="match_parent"
-            android:layout_height="110dp"
-            android:hint="Item Description"
-            android:gravity="top"
-            android:padding="12dp"
-            android:layout_marginTop="14dp"
-            android:textSize="15sp"
+            android:layout_height="105dp"
+            android:hint="Describe the item, its color, brand or unique features..."
+            android:gravity="top|start"
+            android:padding="14dp"
+            android:textSize="14sp"
             android:textColor="@color/colorText"
             android:textColorHint="@color/colorTextSecondary"
             android:background="@drawable/bg_input"
-            android:inputType="textMultiLine"/>
+            android:inputType="textMultiLine|textCapSentences"
+            android:scrollbars="vertical"/>
 
-        <!-- Lost Location -->
+        <!-- Location -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="7dp"
+            android:text="Lost Location"
+            android:textColor="@color/colorText"
+            android:textSize="13sp"
+            android:textStyle="bold"/>
+
         <EditText
             android:id="@+id/etLocation"
             android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:hint="Lost Location"
-            android:padding="12dp"
-            android:layout_marginTop="14dp"
-            android:textSize="15sp"
+            android:layout_height="54dp"
+            android:hint="Where did you lose this item?"
+            android:padding="14dp"
+            android:textSize="14sp"
             android:textColor="@color/colorText"
             android:textColorHint="@color/colorTextSecondary"
             android:background="@drawable/bg_input"
-            android:inputType="textCapSentences"/>
+            android:inputType="textCapSentences"
+            android:singleLine="true"/>
 
-        <!-- Lost Date -->
+        <!-- Date -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="7dp"
+            android:text="Lost Date"
+            android:textColor="@color/colorText"
+            android:textSize="13sp"
+            android:textStyle="bold"/>
+
         <EditText
             android:id="@+id/etDate"
             android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:hint="Lost Date (e.g. 06-12-2026)"
-            android:padding="12dp"
-            android:layout_marginTop="14dp"
-            android:textSize="15sp"
+            android:layout_height="54dp"
+            android:hint="e.g. 06-12-2026"
+            android:padding="14dp"
+            android:textSize="14sp"
             android:textColor="@color/colorText"
             android:textColorHint="@color/colorTextSecondary"
             android:background="@drawable/bg_input"
-            android:inputType="text"/>
+            android:inputType="text"
+            android:singleLine="true"/>
 
-        <!-- Photo Section Heading -->
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Item Photographs (Maximum 5)"
-            android:textColor="@color/colorText"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:layout_marginTop="24dp"
-            android:layout_marginBottom="10dp"/>
-
-        <!-- Multiple Photo Previews -->
-        <HorizontalScrollView
-            android:layout_width="match_parent"
-            android:layout_height="120dp"
-            android:scrollbars="horizontal"
-            android:fillViewport="false">
-
-            <LinearLayout
-                android:id="@+id/llPhotoPreviews"
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:padding="4dp"/>
-
-        </HorizontalScrollView>
-
-        <!-- Gallery and Camera Buttons -->
+        <!-- Photo Section -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginTop="14dp"
-            android:weightSum="2">
+            android:layout_marginTop="25dp"
+            android:orientation="vertical"
+            android:padding="15dp"
+            android:background="@drawable/bg_dashboard_card"
+            android:backgroundTint="@color/colorSurface"
+            android:elevation="2dp">
 
-            <Button
-                android:id="@+id/btnChooseGallery"
-                android:layout_width="0dp"
-                android:layout_height="52dp"
-                android:layout_weight="1"
-                android:layout_marginEnd="6dp"
-                android:text="Gallery"
-                android:textColor="#FFFFFF"
-                android:backgroundTint="@color/colorPrimary"/>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="📷  Item Photographs"
+                android:textColor="@color/colorText"
+                android:textSize="17sp"
+                android:textStyle="bold"/>
 
-            <Button
-                android:id="@+id/btnTakePhoto"
-                android:layout_width="0dp"
-                android:layout_height="52dp"
-                android:layout_weight="1"
-                android:layout_marginStart="6dp"
-                android:text="Camera"
-                android:textColor="#FFFFFF"
-                android:backgroundTint="@color/colorPrimary"/>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:layout_marginBottom="13dp"
+                android:text="Add up to 5 photos to help identify your item."
+                android:textColor="@color/colorTextSecondary"
+                android:textSize="12sp"/>
+
+            <!-- Photo Previews -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="115dp"
+                android:scrollbars="horizontal"
+                android:fillViewport="false">
+
+                <LinearLayout
+                    android:id="@+id/llPhotoPreviews"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:padding="4dp"/>
+
+            </HorizontalScrollView>
+
+            <!-- Gallery and Camera -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="13dp"
+                android:weightSum="2">
+
+                <Button
+                    android:id="@+id/btnChooseGallery"
+                    android:layout_width="0dp"
+                    android:layout_height="49dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="6dp"
+                    android:text="Gallery"
+                    android:textAllCaps="false"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="#FFFFFF"
+                    android:backgroundTint="@color/colorPrimary"/>
+
+                <Button
+                    android:id="@+id/btnTakePhoto"
+                    android:layout_width="0dp"
+                    android:layout_height="49dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="6dp"
+                    android:text="Camera"
+                    android:textAllCaps="false"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="#FFFFFF"
+                    android:backgroundTint="@color/colorPrimary"/>
+
+            </LinearLayout>
 
         </LinearLayout>
 
@@ -162,14 +277,28 @@
         <Button
             android:id="@+id/btnSubmitLost"
             android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:text="Submit Lost Report"
+            android:layout_height="56dp"
+            android:layout_marginTop="23dp"
+            android:layout_marginBottom="20dp"
+            android:text="Submit Lost Report  →"
+            android:textAllCaps="false"
             android:textColor="#FFFFFF"
             android:textSize="16sp"
             android:textStyle="bold"
             android:backgroundTint="@color/colorPrimary"
-            android:layout_marginTop="25dp"
-            android:layout_marginBottom="15dp"/>
+            android:elevation="3dp"/>
+
+        <!-- Footer -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:layout_marginBottom="10dp"
+            android:text="SMART LOST &amp; FOUND SYSTEM"
+            android:textColor="@color/colorTextSecondary"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.08"/>
 
     </LinearLayout>
 

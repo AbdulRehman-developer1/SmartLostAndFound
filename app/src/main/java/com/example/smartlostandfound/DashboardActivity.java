@@ -2,21 +2,20 @@ package com.example.smartlostandfound;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.widget.TextView;
+import android.widget.LinearLayout;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 public class DashboardActivity extends AppCompatActivity {
 
-    TextView tvLostItem, tvFoundItem, tvSearchItems;
-    TextView tvMyReports, tvProfile, tvBrowseItems;
+    LinearLayout tvLostItem, tvFoundItem, tvSearchItems;
+    LinearLayout tvMyReports, tvProfile, tvBrowseItems;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_dashboard);
 
-        // Initialize Dashboard Views
         tvLostItem = findViewById(R.id.tvLostItem);
         tvFoundItem = findViewById(R.id.tvFoundItem);
         tvSearchItems = findViewById(R.id.tvSearchItems);
@@ -24,59 +23,26 @@ public class DashboardActivity extends AppCompatActivity {
         tvProfile = findViewById(R.id.tvProfile);
         tvBrowseItems = findViewById(R.id.tvBrowseItems);
 
-        // 1. Report Lost Item
-        tvLostItem.setOnClickListener(v -> {
-            startActivity(new Intent(
-                    DashboardActivity.this,
-                    ReportLostActivity.class
-            ));
-        });
+        tvLostItem.setOnClickListener(v ->
+                startActivity(new Intent(this, ReportLostActivity.class)));
 
-        // 2. Report Found Item
-        tvFoundItem.setOnClickListener(v -> {
-            startActivity(new Intent(
-                    DashboardActivity.this,
-                    ReportFoundActivity.class
-            ));
-        });
+        tvFoundItem.setOnClickListener(v ->
+                startActivity(new Intent(this, ReportFoundActivity.class)));
 
-        // 3. Search Items
-        tvSearchItems.setOnClickListener(v -> {
-            startActivity(new Intent(
-                    DashboardActivity.this,
-                    SearchItemsActivity.class
-            ));
-        });
+        tvSearchItems.setOnClickListener(v ->
+                startActivity(new Intent(this, SearchItemsActivity.class)));
 
-        // 4. My Reports
-        tvMyReports.setOnClickListener(v -> {
-            startActivity(new Intent(
-                    DashboardActivity.this,
-                    MyReportsActivity.class
-            ));
-        });
+        tvMyReports.setOnClickListener(v ->
+                startActivity(new Intent(this, MyReportsActivity.class)));
 
-        // 5. Profile
         tvProfile.setOnClickListener(v -> {
-            Intent intent = new Intent(
-                    DashboardActivity.this,
-                    ProfileActivity.class
-            );
-
-            intent.putExtra(
-                    "userEmail",
-                    getIntent().getStringExtra("userEmail")
-            );
-
+            Intent intent = new Intent(this, ProfileActivity.class);
+            intent.putExtra("userEmail",
+                    getIntent().getStringExtra("userEmail"));
             startActivity(intent);
         });
 
-        // 6. Browse All Items
-        tvBrowseItems.setOnClickListener(v -> {
-            startActivity(new Intent(
-                    DashboardActivity.this,
-                    ItemsActivity.class
-            ));
-        });
+        tvBrowseItems.setOnClickListener(v ->
+                startActivity(new Intent(this, ItemsActivity.class)));
     }
 }

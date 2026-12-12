@@ -1,0 +1,36 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="88dp"
+    android:height="88dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+
+    <!-- Blue circular background -->
+    <path
+        android:fillColor="#173F75"
+        android:pathData="M50,2 A48,48 0,1 1,50 98 A48,48 0,1 1,50 2"/>
+
+    <!-- White location pin -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M50,15 C34,15 23,27 23,42 C23,61 50,83 50,83 C50,83 77,61 77,42 C77,27 66,15 50,15 Z"/>
+
+    <!-- Blue center -->
+    <path
+        android:fillColor="#356CCB"
+        android:pathData="M50,27 A15,15 0,1 0,50 57 A15,15 0,1 0,50 27"/>
+
+    <!-- Teal magnifying glass -->
+    <path
+        android:fillColor="#79E0D5"
+        android:pathData="M61,55 L76,70 L70,76 L55,61 Z"/>
+
+    <!-- Small item box -->
+    <path
+        android:fillColor="#173F75"
+        android:pathData="M35,68 L65,68 L65,84 L35,84 Z"/>
+
+    <path
+        android:fillColor="#79E0D5"
+        android:pathData="M35,68 L50,61 L65,68 L50,75 Z"/>
+
+</vector>

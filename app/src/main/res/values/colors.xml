@@ -9,6 +9,32 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
+    <color name="dashboard_lost_card">#EAF1FF</color>
+    <color name="dashboard_found_card">#E5F8F4</color>
+    <color name="dashboard_search_card">#F0ECFF</color>
+    <color name="dashboard_browse_card">#FFF3E5</color>
+    <color name="dashboard_reports_card">#FCECF1</color>
+    <color name="dashboard_profile_card">#E8F2FA</color>
+
+
+    <color name="dashboard_lost_title">#173F75</color>
+    <color name="dashboard_lost_description">#526985</color>
+
+    <!-- Dashboard Icon Backgrounds -->
+    <color name="dashboard_lost_icon">#D5E5FF</color>
+    <color name="dashboard_found_icon">#C9EEE5</color>
+    <color name="dashboard_search_icon">#E2D8FF</color>
+    <color name="dashboard_browse_icon">#FFE2C2</color>
+    <color name="dashboard_reports_icon">#F8D8E5</color>
+    <color name="dashboard_profile_icon">#D5EAFB</color>
+
+    <!-- Dashboard Action Text -->
+    <color name="dashboard_lost_action">#2458A0</color>
+    <color name="dashboard_found_action">#087F70</color>
+    <color name="dashboard_search_action">#6345A5</color>
+    <color name="dashboard_browse_action">#A85B12</color>
+    <color name="dashboard_reports_action">#A33D65</color>
+    <color name="dashboard_profile_action">#245A82</color>
 </resources>
 
 
